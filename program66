@@ -1,0 +1,40 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 100
+
+struct Product {
+    int id;
+    char name[50];
+    float price;
+    int quantity;
+};
+
+struct Product products[MAX];
+int count = 0;
+
+/* Function declarations */
+void addProduct();
+void viewProducts();
+void searchProduct();
+void updateProduct();
+void deleteProduct();
+
+int main() {
+    int choice;
+
+    do {
+        printf("\n--- Product Management System ---\n");
+        printf("1. Add Product\n");
+        printf("2. View Products\n");
+        printf("3. Search Product\n");
+        printf("4. Update Product\n");
+        printf("5. Delete Product\n");
+        printf("6. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: addProduct(); break;
+            case 2: viewProducts(); break;
+            case 3: searchProduct(); break;
